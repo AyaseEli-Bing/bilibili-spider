@@ -14,8 +14,9 @@ pip install pytest ruff            # 目前 requirements-dev.txt 里还没有这
 ## 本地验证（提交前必跑）
 
 ```bash
-pytest -q                          # 全部用例必须离线通过
+PYTHONPATH=. pytest -q             # 从仓库根目录导入 src，全部用例必须离线通过
 python3 tests/test_smoke.py        # 无 pytest 时的兜底跑法
+ruff check . --select E9,F63,F7,F82  # 与 CI 的检查范围一致
 ruff check <你改动的文件>           # 见下方「不要顺手全仓格式化」
 ```
 
@@ -44,7 +45,7 @@ ruff check <你改动的文件>           # 见下方「不要顺手全仓格式
 - 一个 PR 只做一件事；重构和功能改动分开。
 - 描述里写清：改了什么、为什么、**怎么验证的**（贴 `pytest -q` 的输出即可）。
 - 修 bug 时先加一个能复现该 bug 的测试，确认它在没修复时会失败。
-- 当前 PR 上没有自动测试（CI 只在打 tag 时构建），所以「怎么验证的」这一栏是维护者唯一的依据，请写实。
+- 每个 PR 和推送到 main 的提交都会运行离线测试和限定规则的 Ruff 检查。打包仍由版本 tag 触发。
 
 ## 许可
 
